@@ -54,4 +54,8 @@ export class ProductsGrid {
       );
     });
   });
+
+  protected onAddToCart(product: Product) {
+    console.log(`Product added to cart: ${product.name}`);
+  }
 }
