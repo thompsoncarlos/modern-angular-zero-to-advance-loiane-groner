@@ -9,6 +9,8 @@
   <button matButton>Products</button>
 
   <button matButton>
-    <mat-icon aria-hidden="false" aria-label="Cart" fontIcon="shopping_cart"></mat-icon>
+    <mat-icon [matBadge]="cartService.totalItems()"
+      [matBadgeHidden]="cartService.totalItems() === 0" aria-hidden="false"
+      aria-label="Cart" fontIcon="shopping_cart"></mat-icon>
   </button>
 </mat-toolbar>

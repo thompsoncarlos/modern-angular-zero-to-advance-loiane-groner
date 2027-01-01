@@ -1,10 +1,11 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { ProductCard } from '../product-card/product-card';
 import { MatIconModule } from '@angular/material/icon';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { FormsModule } from '@angular/forms';
 import { Product } from '../product';
+import { CartService } from '../../cart/cart-service';
 
 @Component({
   selector: 'app-products-grid',
@@ -38,6 +39,7 @@ export class ProductsGrid {
       originalPrice: 99.99,
     },
   ]);
+  private readonly cartService = inject(CartService);
 
   protected clearSearch() {
     this.searchTerm.set('');
@@ -56,6 +58,6 @@ export class ProductsGrid {
   });
 
   protected onAddToCart(product: Product) {
-    console.log(`Product added to cart: ${product.name}`);
+    this.cartService.addToCart(product);
   }
 }
